@@ -2,9 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Warp Tabs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warp Tabs · which can I close?</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h1>Warp Tabs (placeholder)</h1>
+  <header>
+    <h1>Warp Tabs</h1>
+    <p class="sub">Which Claude sessions are safe to close?</p>
+    <div id="status" class="status"></div>
+  </header>
+  <main>
+    <div id="cards" class="cards"></div>
+    <p id="empty" class="empty hidden">No recent sessions found in <code>~/.claude/projects/</code>.</p>
+  </main>
+  <script src="/app.js"></script>
 </body>
 </html>

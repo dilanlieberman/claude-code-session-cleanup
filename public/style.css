@@ -1,0 +1,41 @@
+:root {
+  --bg: #0e0f12;
+  --panel: #161820;
+  --panel-2: #1d2029;
+  --text: #e7e9ee;
+  --muted: #9aa0ad;
+  --accent: #d6a35c;
+  --safe: #4ade80;
+  --caution: #fbbf24;
+  --danger: #f87171;
+  --border: #262a36;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+header { padding: 28px 40px 12px; border-bottom: 1px solid var(--border); }
+header h1 { margin: 0; font-size: 22px; letter-spacing: 0.2px; }
+header .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+header .status { margin-top: 10px; color: var(--muted); font-size: 12px; }
+main { padding: 24px 40px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.card .top { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.card .top .topic { color: var(--text); font-weight: 600; }
+.card .pct { font-size: 13px; color: var(--muted); }
+.card .pct strong { color: var(--text); margin-right: 6px; }
+.card .moves { background: var(--panel-2); border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.card .moves .you { color: var(--text); }
+.card .moves .me { color: var(--accent); }
+.card .verdict { font-size: 13px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); }
+.card .verdict.safe { color: var(--safe); border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.06); }
+.card .verdict.caution { color: var(--caution); border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.06); }
+.card .verdict.do-not-close { color: var(--danger); border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.06); }
+.card .actions { display: flex; gap: 8px; }
+.card button { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+.card button:hover { border-color: var(--accent); }
+.empty { color: var(--muted); }
+.hidden { display: none; }
+.staleness { font-size: 14px; }
+.git-meta { font-size: 11px; color: var(--muted); }
+.toast { position: fixed; right: 16px; bottom: 16px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 13px; opacity: 0; transition: opacity 0.2s; }
+.toast.show { opacity: 1; }
