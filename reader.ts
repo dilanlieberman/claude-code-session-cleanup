@@ -147,5 +147,6 @@ export async function discoverSessions(
       });
     }
   }
+  sessions.sort((a, b) => b.lastModified.getTime() - a.lastModified.getTime());
   return sessions;
 }

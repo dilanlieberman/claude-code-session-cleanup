@@ -38,6 +38,15 @@ describe("readTail", () => {
     expect(tail.length).toBe(2);
     await rm(dir, { recursive: true });
   });
+
+  test("returns empty array for an empty JSONL file", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "warp-tabs-empty-"));
+    const path = join(dir, "empty.jsonl");
+    await writeFile(path, "");
+    const tail = await readTail(path, 10);
+    expect(tail).toEqual([]);
+    await rm(dir, { recursive: true });
+  });
 });
 
 describe("discoverSessions", () => {
@@ -57,6 +66,22 @@ describe("discoverSessions", () => {
     const ids = sessions.map((s) => s.id).sort();
     expect(ids).toEqual(["11111111-1111-1111-1111-111111111111"]);
     expect(sessions[0]?.projectPath).toBe("/Users/test/proj"); // from latest message cwd
+    await rm(root, { recursive: true });
+  });
+
+  test("returns sessions sorted by lastModified descending", async () => {
+    const root = await mkdtemp(join(tmpdir(), "warp-tabs-sort-"));
+    const projDir = join(root, "-x");
+    await mkdir(projDir, { recursive: true });
+    const older = join(projDir, "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jsonl");
+    const newer = join(projDir, "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.jsonl");
+    await copyFile(FIXTURE, older);
+    await copyFile(FIXTURE, newer);
+    const past = new Date(Date.now() - 60 * 60 * 1000); // 1 hour ago
+    await utimes(older, past, past);
+    const sessions = await discoverSessions(root, 7);
+    expect(sessions[0]?.id).toBe("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
+    expect(sessions[1]?.id).toBe("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
     await rm(root, { recursive: true });
   });
 });
