@@ -1,40 +1,45 @@
-# warp-tabs
+# Claude Code Session Cleanup
 
-Local browser dashboard that summarizes recent Claude Code sessions and tells you which terminal tabs are safe to close.
+Got a pile of terminal tabs open, each running a Claude Code session, and no idea which ones you can close? This shows you.
 
-## Setup
+A local dashboard that reads your recent Claude Code sessions and gives each one a card:
 
-1. Install Bun: `curl -fsSL https://bun.sh/install | bash`
-2. `cd tools/warp-tabs && bun install`
-3. Export `ANTHROPIC_API_KEY` in your shell.
+- **What it was about** and roughly **how finished** it is (0-100%)
+- **Safe to close / caution / do not close**, with the reason (e.g. uncommitted changes, unpushed commits, work mid-way)
+- **The last move** from you and from Claude
+- **A resume prompt** to paste into a new session if you close it and want to pick up later
+- **Active / idle / stale** (under 2h, 2-24h, over 24h)
 
-## Run
+Built in two days (11-12 May 2026) to clear up my own pile of open sessions.
+
+## Run it
+
+Needs [Bun](https://bun.sh) and an Anthropic API key.
 
 ```bash
+git clone https://github.com/dilanlieberman/claude-code-session-cleanup
+cd claude-code-session-cleanup && bun install
 ANTHROPIC_API_KEY=sk-ant-... bun run start.ts
 ```
 
-Opens `http://localhost:5173` automatically. Cards appear within ~30s of startup.
+Opens `http://localhost:5173` (auto-opens on macOS). Cards appear within about 30 seconds.
 
-Flags:
+Options: `--port 5174`, `--no-open`, `--max-age-days 14` (default 7).
 
-- `--port 5174` — change port
-- `--no-open` — don't auto-open browser
-- `--max-age-days 14` — change session age cutoff (default 7)
+## How it works
 
-## How it decides
+- Reads `~/.claude/projects/**/*.jsonl`, one file per Claude Code session, and keeps the last 100 messages of each.
+- Runs `git status` in each session's folder to count uncommitted files and unpushed commits.
+- Asks Claude Haiku 4.5 for a structured summary (forced tool call, prompt caching).
+- Caches each summary until the session changes, so quiet sessions cost nothing.
+- Watches for new activity and updates the page live.
 
-- Reads `~/.claude/projects/**/*.jsonl` (one file per Claude Code session)
-- Tail-reads the last 100 user/assistant messages of each
-- Runs `git status` on each session's working directory
-- Asks Haiku 4.5 (with prompt cache) to produce a structured summary
-- Caches per-session at `.cache/summaries.json`, keyed by last message timestamp — won't re-summarize what hasn't changed
-- Watches the projects dir for changes and pushes live updates via SSE
+**Privacy:** everything runs on your machine, except the last messages of each session, which go to the Anthropic API to be summarised.
 
-## Costs
-
-~$0.01–0.05/day at typical activity. Cache + skip-unchanged keeps this near zero on quiet days.
+**Cost:** roughly $0.01-0.05 a day at normal use.
 
 ## Tests
 
-`bun test` runs the full suite.
+`bun test` (24 tests).
+
+Built with [Claude Code](https://claude.com/claude-code). MIT licensed.

@@ -42,7 +42,7 @@ async function main(): Promise<void> {
   const server = await startServer({ port: args.port });
 
   if (!apiKey) {
-    console.warn("[warp-tabs] ANTHROPIC_API_KEY not set — summaries disabled.");
+    console.warn("[session-cleanup] ANTHROPIC_API_KEY not set — summaries disabled.");
   }
 
   const summarizer = apiKey
@@ -76,11 +76,11 @@ async function main(): Promise<void> {
   });
 
   const url = `http://localhost:${server.port}`;
-  console.log(`[warp-tabs] running at ${url}`);
+  console.log(`[session-cleanup] running at ${url}`);
   if (!args.noOpen) await openInBrowser(url);
 
   const shutdown = async () => {
-    console.log("[warp-tabs] shutting down…");
+    console.log("[session-cleanup] shutting down…");
     await watcher.stop();
     await server.stop();
     process.exit(0);
